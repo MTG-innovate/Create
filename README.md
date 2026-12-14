@@ -1,6 +1,6 @@
-# JOSIA Care
+# Josiah Care
 
-No one should carry care alone. JOSIA Care is one warm, shared place where a
+No one should carry care alone. Josiah Care is one warm, shared place where a
 Care Circle of family and helpers looks after someone together. Its first care
 journey, **Little Steps**, is for families caring for a
 baby or toddler who came home from the NICU. See `docs/BUILD_BRIEF.pdf` for the
@@ -15,13 +15,13 @@ practice at home, medicines, settings and the child's photo (step 5); questions 
 visit sheet, ready to show, print or copy (step 6); AI capture of a nurse
 text, a therapy handoff or a doctor visit summary, always checked by a person
 before it saves (step 7); reminders on each person's phone for visits and the
-night feed, and the app can be added to the home screen (step 8); the JOSIA
+night feed, and the app can be added to the home screen (step 8); the Josiah
 Care name, Care Circles and care journeys, with Little Steps as the first; and
 the everyday essentials for a baby's life: corrected age, medicine times with a
 "Medicines today" checklist, an emergency card, a pumping log, and equipment and
 supplies with reorder dates; and ready for the pilot (step 9): invite-only
 sign-up with pilot codes, a Getting started checklist for a new owner, private
-feedback to the JOSIA Care team, plain privacy and terms pages, and guides for
+feedback to the Josiah Care team, plain privacy and terms pages, and guides for
 putting the app online (`docs/DEPLOY.md`) and running the pilot
 (`docs/PILOT.md`). Everything updates live for everyone in the Care Circle.
 
@@ -86,7 +86,7 @@ pnpm dev
 
 The sign-in email (`supabase/templates/sign-in.html`) has a link and a code.
 Typing the code signs someone in without leaving the app, which matters on a
-phone where JOSIA Care was added to the Home Screen.
+phone where Josiah Care was added to the Home Screen.
 
 Sign in as `parent@example.com` (Owner), `grandma@example.com` (Family) or
 `nurse@example.com` (Helper) and open the sign-in link from the mail viewer at
@@ -138,7 +138,7 @@ Reminders (`src/lib/reminders.ts`, `src/app/api/reminders/route.ts`) are turned
 on by each person, phone by phone, in Settings: the evening before a visit
 (from 7 PM), about an hour before, and the night feed at a time they pick until
 someone logs it. Reminders show the kind of visit and the time, never notes.
-On iPhone they work once JOSIA Care is added to the Home Screen.
+On iPhone they work once Josiah Care is added to the Home Screen.
 
 To send them, set the VAPID keys and `REMINDER_SECRET` (see `.env.example`),
 add the secret's hash to the database once:
@@ -175,7 +175,7 @@ The everyday essentials, for a baby home from the NICU:
   "Reorder by" reminder (`src/lib/supplies.ts`). Equipment shows on the
   emergency card and the visit sheet.
 
-Care journeys (`src/lib/journeys.ts`) are the start of JOSIA Care: each person
+Care journeys (`src/lib/journeys.ts`) are the start of Josiah Care: each person
 receiving care follows one journey (`children.journey`), which decides the Home
 tiles, the diary kinds, the visit types, the visit sheet and how AI capture
 describes the person. Only Little Steps is built so far, and everyone is in it;

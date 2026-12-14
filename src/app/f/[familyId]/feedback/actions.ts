@@ -11,7 +11,7 @@ const Feedback = z.object({
   from: z.string().max(200).optional(),
 });
 
-/** Sends a note to the JOSIA Care team. No one in the Care Circle can read it. */
+/** Sends a note to the Josiah Care team. No one in the Care Circle can read it. */
 export async function sendFeedback(_prev: FormState, form: FormData): Promise<FormState> {
   const input = Feedback.safeParse(Object.fromEntries(form));
   if (!input.success) return { error: input.error.issues[0].message };

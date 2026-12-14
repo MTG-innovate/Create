@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { shots, signIn } from "./helpers";
 
 // Ready for the pilot: privacy and terms anyone can read, a Getting started
-// checklist for the owner, and feedback that goes to the JOSIA Care team.
+// checklist for the owner, and feedback that goes to the Josiah Care team.
 
 test("privacy and terms are plain, public and linked from sign in", async ({ page }) => {
   await page.goto("/sign-in");
@@ -34,7 +34,7 @@ test("the owner gets a Getting started checklist on Home; family members do not"
   await expect(grandma.getByRole("heading", { name: "Getting started" })).toHaveCount(0);
 });
 
-test("anyone in the Care Circle can send feedback to the JOSIA Care team", async ({ browser }) => {
+test("anyone in the Care Circle can send feedback to the Josiah Care team", async ({ browser }) => {
   const nurse = await signIn(browser, "nurse@example.com");
   await nurse.getByRole("link", { name: "Care Circle", exact: true }).click();
   await nurse.getByRole("link", { name: /Send us feedback/ }).click();

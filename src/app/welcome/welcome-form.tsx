@@ -18,7 +18,7 @@ export function WelcomeForm({ yourName, needsCode }: { yourName: string; needsCo
           <div className="field">
             <label htmlFor="pilotCode">Pilot code</label>
             <input id="pilotCode" name="pilotCode" defaultValue={typed.pilotCode} required maxLength={60} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
-            <span className="muted small">JOSIA Care is in a small pilot. The code is in the message that invited you.</span>
+            <span className="muted small">Josiah Care is in a small pilot. The code is in the message that invited you.</span>
           </div>
         ) : null}
         <div className="field">

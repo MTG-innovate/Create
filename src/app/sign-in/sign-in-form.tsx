@@ -73,7 +73,7 @@ function EnterCode({ sent, next, startOver }: { sent: SignInState; next: string;
           Use a different email
         </button>
       </div>
-      <p className="muted small">Using JOSIA Care from your Home Screen? Type the code, so you stay in the app.</p>
+      <p className="muted small">Using Josiah Care from your Home Screen? Type the code, so you stay in the app.</p>
     </form>
   );
 }

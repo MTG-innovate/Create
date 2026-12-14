@@ -269,14 +269,14 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
             <span className="title" style={{ display: "block" }}>
               Send us feedback
             </span>
-            <span className="sub">Tell the JOSIA Care team what helps and what gets in the way</span>
+            <span className="sub">Tell the Josiah Care team what helps and what gets in the way</span>
           </span>
           <span aria-hidden="true">›</span>
         </Link>
       </section>
 
       <p className="muted small" style={{ textAlign: "center" }}>
-        JOSIA Care helps everyone in the Care Circle stay organized. It is not medical advice. Follow your care team, and call 911 in an emergency.
+        Josiah Care helps everyone in the Care Circle stay organized. It is not medical advice. Follow your care team, and call 911 in an emergency.
       </p>
       <LegalLinks />
       <LiveRefresh familyId={family.id} tables={["team_contacts", "practice_items", "medicines", "supplies"]} />

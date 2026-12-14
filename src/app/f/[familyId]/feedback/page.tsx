@@ -12,7 +12,7 @@ export default async function FeedbackPage({ params, searchParams }: PageProps<"
       <section>
         <h1>Send us feedback</h1>
         <p className="muted">
-          What helped today, what got in the way, or what you wish JOSIA Care did. It goes to the JOSIA Care team only, not to anyone in
+          What helped today, what got in the way, or what you wish Josiah Care did. It goes to the Josiah Care team only, not to anyone in
           your Care Circle.
         </p>
       </section>

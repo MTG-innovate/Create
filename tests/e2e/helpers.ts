@@ -45,7 +45,7 @@ export async function signInCode(email: string, since: number): Promise<string> 
     if (fresh) {
       const message = (await (await fetch(`${MAIL}/api/v1/message/${fresh.ID}`)).json()) as { HTML: string; Text: string };
       const words = `${message.Text} ${message.HTML.replace(/<[^>]+>/g, " ")}`;
-      const code = words.match(/Type this code in JOSIA Care:\s*(\d{6,10})/);
+      const code = words.match(/Type this code in Josiah Care:\s*(\d{6,10})/);
       if (code) return code[1];
     }
     await new Promise((r) => setTimeout(r, 500));

@@ -1,4 +1,4 @@
-# Putting JOSIA Care online
+# Putting Josiah Care online
 
 A step-by-step guide for the pilot: a Supabase project for the database, sign
 in and photos, and Vercel to run the app. Plan on about an hour. You need a
@@ -39,9 +39,9 @@ and only to your own team. Families need a real email service.
    `https://app.josiacare.com/**` to Redirect URLs.
 4. In **Authentication → Emails → Templates** (easiest on a computer), set both
    **Confirm signup** and **Magic Link** to the message in
-   `supabase/templates/sign-in.html`, with the subjects "Welcome to JOSIA
-   Care: your sign-in" and "Your JOSIA Care sign-in". The message carries a
-   code as well as a link: someone using JOSIA Care from the Home Screen types
+   `supabase/templates/sign-in.html`, with the subjects "Welcome to Josiah
+   Care: your sign-in" and "Your Josiah Care sign-in". The message carries a
+   code as well as a link: someone using Josiah Care from the Home Screen types
    the code, because an emailed link opens in the browser instead of the app.
 
 ## 3. Create the Vercel project

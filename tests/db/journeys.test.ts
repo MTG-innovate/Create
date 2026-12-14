@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { addMember, createFamily, createPerson, errorCode, pool, tryAs, type Family } from "./helpers";
 
-// JOSIA Care, first milestone: each person receiving care follows a journey.
+// Josiah Care, first milestone: each person receiving care follows a journey.
 // Everyone who was already in the app is in Little Steps, and the migration
 // can be undone.
 

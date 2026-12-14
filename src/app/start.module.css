@@ -1,0 +1,10 @@
+.hero { background: linear-gradient(135deg, var(--hero1), var(--hero2)); border: 0; }
+.features { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.features h3, .plans h3 { margin: 0; font-size: 1.05rem; }
+.features p, .plans p { margin: 0; }
+.plans { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.plus { border-color: var(--accent); }
+.price { font-family: var(--font-fredoka), system-ui, sans-serif; font-size: 1.8rem; font-weight: 600; }
+@media (min-width: 560px) {
+  .features, .plans { grid-template-columns: 1fr 1fr; }
+}
