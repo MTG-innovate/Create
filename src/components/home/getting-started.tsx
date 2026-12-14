@@ -41,7 +41,7 @@ export function GettingStarted({ familyId, steps }: { familyId: string; steps: S
           ...steps,
           {
             key: "home-screen",
-            label: "Add JOSIA Care to your Home Screen",
+            label: "Add Josiah Care to your Home Screen",
             href: `/f/${familyId}/settings`,
             done: homeScreen === "done",
             hint: "In the browser's Share menu, tap Add to Home Screen. Reminders on iPhone need this.",

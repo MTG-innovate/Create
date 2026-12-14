@@ -1,7 +1,7 @@
 import type { MomentType } from "./moments";
 import { VISIT_KINDS, type VisitKind } from "./visits";
 
-// JOSIA Care's care journeys. Each person receiving care follows one journey
+// Josiah Care's care journeys. Each person receiving care follows one journey
 // (children.journey), and the journey decides what the app offers for them:
 // the Home tiles, the diary kinds, the visit types, the visit sheet and how the
 // AI capture describes the person. Everything else is shared.

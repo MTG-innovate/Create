@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { RLS_DENIED, addMember, as, asVisitor, createFamily, createPerson, errorCode, pool, tryAs, type Family, type Person } from "./helpers";
 
 // Ready for the pilot: invite-only sign-up with pilot codes, and feedback that
-// only the JOSIA Care team can read. Turning invite only on would stop other
+// only the Josiah Care team can read. Turning invite only on would stop other
 // test files creating families, so those tests run inside one transaction
 // that is always rolled back.
 

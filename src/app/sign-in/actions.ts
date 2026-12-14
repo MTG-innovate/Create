@@ -26,7 +26,7 @@ export async function sendSignInLink(_prev: SignInState, form: FormData): Promis
 }
 
 /**
- * Signs in with the code from the email, for someone using JOSIA Care from the
+ * Signs in with the code from the email, for someone using Josiah Care from the
  * Home Screen: the email's link would open in the browser instead of the app.
  */
 export async function signInWithCode(prev: SignInState, form: FormData): Promise<SignInState> {

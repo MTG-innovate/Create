@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { contactEmail } from "@/lib/contact";
 
-export const metadata: Metadata = { title: "Privacy · JOSIA Care" };
+export const metadata: Metadata = { title: "Privacy · Josiah Care" };
 
 export default function PrivacyPage() {
   const email = contactEmail();
@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <main className="band">
       <article className="inner stack prose">
         <section>
-          <p className="eyebrow">JOSIA Care</p>
+          <p className="eyebrow">Josiah Care</p>
           <h1>Privacy</h1>
           <p className="muted">Pilot version, October 2026. In plain words: what we keep, who sees it, and how to take it with you.</p>
         </section>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <ul>
             <li>Only people the Care Circle&rsquo;s owner invites, and each person sees only what their role allows. The database enforces this, not just the app.</li>
             <li>Reminder settings and feedback you send are yours alone. No one else in the Care Circle can read them.</li>
-            <li>The people who run JOSIA Care can reach the database to keep it working and safe. We look at a Care Circle&rsquo;s records only when you ask us for help, or to protect the service.</li>
+            <li>The people who run Josiah Care can reach the database to keep it working and safe. We look at a Care Circle&rsquo;s records only when you ask us for help, or to protect the service.</li>
             <li>We do not sell your information, show ads, or use tracking or analytics tools.</li>
           </ul>
         </section>
@@ -61,9 +61,9 @@ export default function PrivacyPage() {
         <section className="card pad">
           <h2>Good to know</h2>
           <ul>
-            <li>JOSIA Care is an organizing tool for families. It is not a medical provider or a health plan, and it is not set up as a HIPAA-covered service.</li>
+            <li>Josiah Care is an organizing tool for families. It is not a medical provider or a health plan, and it is not set up as a HIPAA-covered service.</li>
             <li>Accounts are for adults. The child is someone the Care Circle cares for, not an account.</li>
-            <li>Please use JOSIA Care only for people you care for and information you are allowed to share.</li>
+            <li>Please use Josiah Care only for people you care for and information you are allowed to share.</li>
             <li>If this page changes, we will tell you in the app first.</li>
           </ul>
           {email ? (
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="small">
-          <Link href="/terms">Terms</Link> · <Link href="/">JOSIA Care</Link>
+          <Link href="/terms">Terms</Link> · <Link href="/">Josiah Care</Link>
         </p>
       </article>
     </main>

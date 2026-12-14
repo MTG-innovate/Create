@@ -1,5 +1,5 @@
 // The first-run checklist an owner sees on Home: the few things that make
-// JOSIA Care useful from day one. Each step is done when the data says so.
+// Josiah Care useful from day one. Each step is done when the data says so.
 
 export type StartStep = { key: string; label: string; href: string; done: boolean };
 

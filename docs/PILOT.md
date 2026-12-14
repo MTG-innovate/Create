@@ -1,6 +1,6 @@
 # Running the pilot
 
-The build brief's step 9: five to ten families use JOSIA Care for a few weeks,
+The build brief's step 9: five to ten families use Josiah Care for a few weeks,
 and what they do tells us what to build next. This guide covers pilot codes,
 reading feedback, and what to watch. Putting the app online is in
 `docs/DEPLOY.md`.
@@ -22,7 +22,7 @@ values (private.code_hash('RIVER-4821'), 'Family 1, referred by the NICU parent 
 Only a hash of the code is stored, so write the code down before you send it.
 Send it with the app's address, for example:
 
-> Thank you for trying JOSIA Care. Open https://app.josiacare.com on your
+> Thank you for trying Josiah Care. Open https://app.josiacare.com on your
 > phone, sign in with your email, and enter the pilot code RIVER-4821.
 
 To see which codes were used: `select label, uses_left from private.pilot_codes;`
@@ -62,7 +62,7 @@ select count(distinct user_id) from public.push_devices;
 
 Questions to ask each family at the end of week one and week four:
 
-1. What did you open JOSIA Care for most this week?
+1. What did you open Josiah Care for most this week?
 2. Did anyone you invited use it? What did they do?
 3. What did you still keep on paper, in texts or in your head?
 4. Was anything confusing, slow or worrying?
