@@ -93,7 +93,70 @@ update private.signup set invite_only = true;
 Then make a pilot code for each family, as in `docs/PILOT.md`. People invited
 into an existing Care Circle never need a code.
 
-## 6. Check it works
+## 6. Josiah Care Plus (Stripe)
+
+Free is the owner and one more person, with visits, the diary, medicines, the
+Medicines today checklist and the emergency card. Plus ($12.99 a month or $99 a
+year) adds the whole Care Circle, AI capture, reminders, visit sheets and the
+journey. Nothing changes for anyone until you set the day Plus begins, and
+moving to Free never deletes anything.
+
+**In Stripe** (start in the sandbox, then repeat in the live account):
+
+1. Product catalog: a product named exactly **Josiah Care Plus**, with two
+   recurring USD prices, $12.99 monthly and $99 yearly. The app finds them by
+   that name, so no price IDs need copying.
+2. Webhooks: a destination for `customer.subscription.created`,
+   `customer.subscription.updated` and `customer.subscription.deleted`, sent to
+   `https://<your app>/api/stripe/webhook`.
+3. The page where owners change their card, switch plans or cancel (the
+   customer portal) is made by the app the first time an owner opens it. There
+   is nothing to set up.
+4. Settings → Billing → Subscriptions and emails: turn on emails for successful
+   payments, failed payments and upcoming renewals, and Smart Retries for
+   failed payments.
+
+**In Vercel**, as Secret environment variables:
+
+| Name | Value |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe → API keys → Secret key (`sk_test_…`, later `sk_live_…`) |
+| `STRIPE_WEBHOOK_SECRET` | the webhook's signing secret (`whsec_…`) |
+| `BILLING_SECRET` | a long random string of your own, at least 32 characters |
+
+**In the Supabase SQL Editor**, once, with the same `BILLING_SECRET`:
+
+```sql
+insert into private.billing_sender (secret_hash)
+values (sha256(convert_to('<BILLING_SECRET>', 'UTF8')));
+```
+
+Then open Plus, with the day it begins. Until this is set, owners see
+"Everything is free for now" and cannot pay. Owners who subscribe before the
+day pay nothing until it.
+
+```sql
+update private.billing set plus_starts_at = '2027-01-01 00:00 America/New_York';
+```
+
+To give a Care Circle Plus for free (a pilot family, a thank-you):
+
+```sql
+insert into private.subscriptions (family_id, comped)
+select id, true from public.families where name = '<Care Circle name>'
+on conflict (family_id) do update set comped = true;
+```
+
+For a founding price, make a coupon and a promotion code in Stripe (Product
+catalog → Coupons). Owners type the code on Stripe's checkout page.
+
+Before taking real money: switch Stripe to the live account and repeat the
+steps there (new keys, new webhook secret), upgrade Vercel to Pro (Hobby is
+for non-commercial use), decide on sales tax with an accountant (Stripe Tax can
+collect it), and have a lawyer read the subscription part of `/terms`. If a
+whole Care Circle is ever deleted, cancel its subscription in Stripe first.
+
+## 7. Check it works
 
 On your own phone, before inviting anyone:
 
@@ -109,7 +172,7 @@ On your own phone, before inviting anyone:
    Editor with `select * from private.feedback order by created_at desc;`.
 6. Download everything from Settings, then delete the invented child.
 
-## 7. Before families arrive
+## 8. Before families arrive
 
 - Have a lawyer read `/privacy` and `/terms`. They are a plain-language pilot
   draft, not legal advice.

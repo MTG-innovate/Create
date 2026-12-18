@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <section>
           <p className="eyebrow">Josiah Care</p>
           <h1>Privacy</h1>
-          <p className="muted">Pilot version, October 2026. In plain words: what we keep, who sees it, and how to take it with you.</p>
+          <p className="muted">Pilot version, December 2026. In plain words: what we keep, who sees it, and how to take it with you.</p>
         </section>
 
         <section className="card pad">
@@ -22,6 +22,7 @@ export default function PrivacyPage() {
             <li>What your Care Circle adds: visits, the diary, medicines, the emergency card, equipment, wins, questions and photos.</li>
             <li>Who added or changed each thing and when, so the Care Circle can trust what it sees.</li>
             <li>Your reminder choices and your phone&rsquo;s push address, if you turn reminders on.</li>
+            <li>If the owner starts Josiah Care Plus: the plan, its renewal date, and Stripe&rsquo;s reference numbers for the payment. Never card numbers.</li>
           </ul>
         </section>
 
@@ -45,6 +46,7 @@ export default function PrivacyPage() {
               paste, nothing else about your family. We do not store the photo. Claude only drafts, and nothing is saved until a person taps
               Save.
             </li>
+            <li>Stripe handles payments for Josiah Care Plus. The owner types their card into Stripe&rsquo;s own page, and Stripe gets the owner&rsquo;s email, nothing about the Care Circle&rsquo;s records.</li>
             <li>Apple, Google or your browser deliver reminders. A reminder shows the kind of visit and the time, never notes.</li>
           </ul>
         </section>

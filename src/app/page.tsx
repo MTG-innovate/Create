@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLUS } from "@/lib/billing";
 import { redirect } from "next/navigation";
 import { LegalLinks } from "@/components/legal-links";
 import { getMyFamilies, getUser } from "@/lib/session";
@@ -70,19 +71,25 @@ export default async function Start() {
             <div className="card pad">
               <h3>Free</h3>
               <p className={styles.price}>$0</p>
-              <p className="muted">Visits, the diary, medicines, the emergency card and your Care Circle. Free forever.</p>
+              <p className="muted">
+                Visits, feeds, diapers, sleep, the diary, the Medicines today checklist and the emergency card, for you and one more
+                person. Free forever.
+              </p>
             </div>
             <div className={`card pad ${styles.plus}`}>
-              <h3>Josiah Care Plus</h3>
+              <h3>{PLUS.name}</h3>
               <p className={styles.price}>
-                $5.99<span className="muted small"> a month, or $49 a year</span>
+                {PLUS.monthly}
+                <span className="muted small"> a month, or {PLUS.yearly} a year</span>
               </p>
-              <p className="muted">Everything in Free, plus nurse notes sorted for you and reminders on your phone.</p>
+              <p className="muted">
+                Everything in Free, plus your whole Care Circle, nurse texts and visit summaries sorted for you, reminders on every
+                phone, visit sheets, and the journey with weight and wins.
+              </p>
             </div>
           </div>
           <p className="small" style={{ marginTop: 12 }}>
-            <b>Everything is free until January 15.</b> Families who join before then get a founding-family price when Plus
-            begins.
+            <b>Everything is free through December 31.</b> Josiah Care Plus begins January 1, 2027. Cancel any time.
           </p>
         </section>
 

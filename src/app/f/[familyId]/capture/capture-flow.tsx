@@ -20,6 +20,8 @@ type Props = {
   now: string;
   next: string;
   claude: boolean;
+  /** Why Claude is not offered, when it is not. */
+  noClaude?: string;
   team: string[];
   suggest: Record<"practice" | "medicines" | "team", string[]>;
 };
@@ -32,7 +34,7 @@ type Review = { by: "claude" | "you"; nurse?: NurseDraft; visit?: VisitDraft; ma
  * until the person taps Save on that form.
  */
 export function CaptureFlow(props: Props) {
-  const { familyId, mode, kids, kinds, childId, unit, today, now, next, claude, team, suggest } = props;
+  const { familyId, mode, kids, kinds, childId, unit, today, now, next, claude, noClaude, team, suggest } = props;
   const C = CAPTURE[mode];
   const [state, sort, sorting] = useActionState<CaptureState, FormData>(sortCapture, {});
   const [text, setText] = useState("");
@@ -149,7 +151,7 @@ export function CaptureFlow(props: Props) {
           ? "Reading it now. This can take up to a minute."
           : claude
             ? C.hint(child.name)
-            : "Claude is not set up for Josiah Care yet, so type it in and check it before saving."}
+            : (noClaude ?? "Claude is not set up for Josiah Care yet, so type it in and check it before saving.")}
       </p>
       {state.error && state !== dismissed ? (
         <p className="banner" role="alert">

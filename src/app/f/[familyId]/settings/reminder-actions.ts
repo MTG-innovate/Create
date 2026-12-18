@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { FormState } from "@/components/action-form";
 import { friendlyError } from "@/lib/errors";
+import { getPlan } from "@/lib/plan";
 import { pushReady, sendPush } from "@/lib/push";
 import { getFamily, requireUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -21,6 +22,7 @@ export async function turnOnReminders(familyId: string, sub: unknown): Promise<F
   const parsed = subscription.safeParse(sub);
   if (!z.uuid().safeParse(familyId).success || !parsed.success) return { error: "This phone could not turn on reminders." };
   await getFamily(familyId);
+  if (!(await getPlan(familyId)).plus) return { error: "Reminders are part of Josiah Care Plus." };
   const user = await requireUser();
   const supabase = await createClient();
   const { endpoint, keys } = parsed.data;

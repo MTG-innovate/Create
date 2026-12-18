@@ -7,7 +7,7 @@ baby or toddler who came home from the NICU. See `docs/BUILD_BRIEF.pdf` for the
 product and `docs/little-steps-prototype.html` for every Little Steps screen,
 word and behavior.
 
-**Build status:** step 9 of 9, ready for the pilot; Stripe subscriptions come after it. Done: data model, sign in, families,
+**Build status:** step 9 of 9, ready for the pilot, with Josiah Care Plus subscriptions through Stripe. Done: data model, sign in, families,
 invitations, roles and family separation (step 1); visits with true weekly
 recurrence and the Home week view (step 2); the diary and the Home tiles
 (step 3); the journey, with the growth chart and wins (step 4); helpers,
@@ -66,6 +66,13 @@ names. The database enforces separation, not the app code. `supabase/migrations`
   can read them, owners included; the operator reads them in Supabase. Only a
   hash of each pilot code is stored, and sign-up is open until the operator
   turns on invite only.
+- Subscriptions live in the private schema too. Members see their Care
+  Circle's plan through `family_plan()`, and only owners see its payment
+  details. Stripe's webhook records payments through `record_subscription()`
+  with `BILLING_SECRET`; older events never overwrite newer ones. Free is the
+  owner and one more person, enforced by the database on invitations and on
+  joining, and reminders go only to Care Circles on Plus. Nothing changes until
+  the operator sets `private.billing.plus_starts_at`.
 - Reminder settings and push addresses are personal: each person sees only
   their own phones, and the audit trail never copies a push address.
 
@@ -155,6 +162,15 @@ select cron.schedule('little-steps-reminders', '*/5 * * * *', $$
   select net.http_get('https://<your app>/api/reminders', headers := jsonb_build_object('Authorization', 'Bearer <REMINDER_SECRET>'))
 $$);
 ```
+
+Josiah Care Plus (`src/lib/billing.ts`, `src/lib/stripe.ts`,
+`src/app/api/stripe/webhook/route.ts`) is $12.99 a month or $99 a year. Free
+keeps visits, the diary, medicines, the Medicines today checklist, the
+emergency card, and the owner plus one more person; safety is never behind a
+payment. Plus adds the whole Care Circle, AI capture, reminders, visit sheets
+and the journey. Owners pay on Stripe's own checkout page and manage or cancel
+on Stripe's portal; card details never reach Josiah Care. Moving to Free hides
+the Plus screens but deletes nothing. Setup is in `docs/DEPLOY.md`.
 
 The everyday essentials, for a baby home from the NICU:
 

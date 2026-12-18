@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
+import { PlusNote } from "@/components/plus";
 import { canView } from "@/lib/access";
 import { todayIn } from "@/lib/dates";
 import { safeNext } from "@/lib/errors";
 import { journeyConfig } from "@/lib/journeys";
+import { getPlan } from "@/lib/plan";
 import { getFamily } from "@/lib/session";
 import { sheetAsText } from "@/lib/visit-sheet";
 import { loadVisitSheet } from "@/lib/visit-sheet-data";
@@ -17,6 +19,14 @@ export default async function VisitSheetPage({ params, searchParams }: PageProps
   const query = await searchParams;
   const { family, children, me } = await getFamily(familyId);
   if (!canView(me, "visits")) notFound();
+  if (!(await getPlan(family.id)).plus) {
+    return (
+      <>
+        <h1>Visit sheet</h1>
+        <PlusNote familyId={family.id} owner={me.role === "owner"} what="The visit sheet" />
+      </>
+    );
+  }
   const { visit } = await loadVisit(family.id, decodeURIComponent(visitKey));
   const child = children.find((c) => c.id === visit.child_id) ?? children[0];
   const sheet = await loadVisitSheet({

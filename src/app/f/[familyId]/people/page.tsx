@@ -1,5 +1,8 @@
 import { ActionForm } from "@/components/action-form";
+import { PlusNote } from "@/components/plus";
 import { AREA_LABEL, ROLE_LABEL } from "@/lib/access";
+import { hasRoom } from "@/lib/billing";
+import { getPlan } from "@/lib/plan";
 import { getFamily } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import type { Invitation, Member } from "@/lib/types";
@@ -14,7 +17,7 @@ export default async function PeoplePage({ params }: PageProps<"/f/[familyId]/pe
   const isOwner = me.role === "owner";
   const childName = children[0]?.name ?? "your little one";
 
-  const { members, nameOf, emailOf, pending } = await loadPeople(family.id);
+  const [{ members, nameOf, emailOf, pending }, plan] = await Promise.all([loadPeople(family.id), getPlan(family.id)]);
 
   const describe = (m: Pick<Member, "role" | "helper_label" | "view_areas" | "edit_areas">) =>
     m.role === "helper"
@@ -86,7 +89,11 @@ export default async function PeoplePage({ params }: PageProps<"/f/[familyId]/pe
       {isOwner ? (
         <section>
           <h2>Invite someone</h2>
-          <InviteForm familyId={family.id} />
+          {hasRoom(plan, pending.length) ? (
+            <InviteForm familyId={family.id} />
+          ) : (
+            <PlusNote familyId={family.id} owner what={`Bringing more of ${childName}'s people into the Care Circle (Free is you and one more person)`} />
+          )}
         </section>
       ) : null}
 

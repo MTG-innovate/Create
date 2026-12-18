@@ -4,12 +4,14 @@ import { CelebrateOnArrival } from "@/components/journey/celebrate";
 import { DailyBars, GrowthChartView } from "@/components/journey/charts";
 import styles from "@/components/journey/journey.module.css";
 import { LiveRefresh } from "@/components/live-refresh";
+import { PlusNote } from "@/components/plus";
 import { canEdit, canView } from "@/lib/access";
 import { addDays, fmtDay, todayIn } from "@/lib/dates";
 import { WIN_COLOR, fmtGain, gainLabel, lastDays, measureChange, weighIns } from "@/lib/journey";
 import { loadWeighIns, loadWins } from "@/lib/journey-data";
 import { fmtAmount, fmtWeight } from "@/lib/moments";
 import { loadMoments } from "@/lib/moments-data";
+import { getPlan } from "@/lib/plan";
 import { getFamily } from "@/lib/session";
 
 export default async function JourneyPage({ params, searchParams }: PageProps<"/f/[familyId]/journey">) {
@@ -30,6 +32,15 @@ export default async function JourneyPage({ params, searchParams }: PageProps<"/
         <h1>{name}&rsquo;s journey</h1>
         <p className="muted">This has not been shared with you. Ask an owner if you need to see it.</p>
       </section>
+    );
+  }
+
+  if (!(await getPlan(family.id)).plus) {
+    return (
+      <>
+        <h1>{name}&rsquo;s journey</h1>
+        <PlusNote familyId={family.id} owner={me.role === "owner"} what={`${name}'s journey, with weight over time and every win,`} />
+      </>
     );
   }
 

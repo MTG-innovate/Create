@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
+import { PlanCard, PlusNote } from "@/components/plus";
 import { canEdit, canView } from "@/lib/access";
 import { photoUrls } from "@/lib/photos";
+import { getPlan } from "@/lib/plan";
 import { getFamily } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { addChild, deleteChildData, removePhoto, saveChild, saveFamilySettings } from "./actions";
@@ -10,13 +12,13 @@ import { Reminders, type MyDevice } from "./reminders";
 
 export default async function SettingsPage({ params, searchParams }: PageProps<"/f/[familyId]/settings">) {
   const { familyId } = await params;
-  const { deleted } = await searchParams;
+  const { deleted, plus } = await searchParams;
   const { family, children, me } = await getFamily(familyId);
   // Settings change the family and the children, which owners and family can do.
   const editable = me.role === "owner" || me.role === "family";
   const photos = await photoUrls(children);
   const remindable = canView(me, "visits") || canView(me, "diary");
-  const devices = remindable ? await myDevices(family.id) : [];
+  const [devices, plan] = await Promise.all([remindable ? myDevices(family.id) : Promise.resolve([]), getPlan(family.id)]);
 
   return (
     <>
@@ -82,7 +84,11 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
         </section>
       ))}
 
-      {remindable ? (
+      <PlanCard familyId={family.id} plan={plan} owner={me.role === "owner"} thanks={plus === "thanks"} />
+
+      {remindable && !plan.plus ? <PlusNote familyId={family.id} owner={me.role === "owner"} what="Reminders on your phone" /> : null}
+
+      {remindable && plan.plus ? (
         <Reminders
           familyId={family.id}
           childName={children[0]?.name ?? "your little one"}
