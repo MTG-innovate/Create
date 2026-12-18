@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PLUS } from "@/lib/billing";
 import { contactEmail } from "@/lib/contact";
 
 export const metadata: Metadata = { title: "Terms · Josiah Care" };
@@ -12,15 +13,33 @@ export default function TermsPage() {
         <section>
           <p className="eyebrow">Josiah Care</p>
           <h1>Terms</h1>
-          <p className="muted">Pilot version, October 2026. Thank you for helping us build Josiah Care.</p>
+          <p className="muted">Pilot version, December 2026. Thank you for helping us build Josiah Care.</p>
         </section>
 
         <section className="card pad">
-          <h2>The pilot</h2>
+          <h2>Free and Josiah Care Plus</h2>
           <ul>
-            <li>Josiah Care is free during the pilot. Things will change as we learn from families like yours.</li>
+            <li>
+              Josiah Care Free is free forever. It includes visits, the diary, medicines and the Medicines today checklist, the
+              emergency card, and the owner plus one more person.
+            </li>
+            <li>
+              Josiah Care Plus costs {PLUS.monthly} a month or {PLUS.yearly} a year, plus any sales tax. Everything is free through
+              December 31, 2026, and Plus begins January 1, 2027.
+            </li>
+            <li>
+              <b>Plus renews automatically</b> each month or year, on the card you gave, until you cancel. We show the price and the
+              renewal date in Settings, under Your plan.
+            </li>
+            <li>
+              <b>Cancel any time</b> in Settings, under Your plan, in a few taps. Plus stays until the end of the month or year you
+              paid for, then the Care Circle moves to Free. We do not refund part of a month or year, except where the law says we
+              must.
+            </li>
+            <li>Moving to Free never deletes anything. Everything saved is kept, and the Plus features come back if you start Plus again.</li>
+            <li>If we change the price, we will tell owners at least 30 days ahead, and you can cancel before it applies.</li>
+            <li>Payments are handled by Stripe. Josiah Care never sees or stores card numbers.</li>
             <li>We may ask how it is going. Answering is always up to you.</li>
-            <li>If the pilot ends, we will tell you at least 30 days ahead, and you can download everything first.</li>
           </ul>
         </section>
 
@@ -46,7 +65,7 @@ export default function TermsPage() {
         <section className="card pad">
           <h2>The fine print</h2>
           <ul>
-            <li>During the pilot, Josiah Care is offered as it is, without promises that it will always be available or free of mistakes.</li>
+            <li>Josiah Care is offered as it is, without promises that it will always be available or free of mistakes.</li>
             <li>We may pause an account that is used to harm others or the service.</li>
             <li>
               How we handle information is on the <Link href="/privacy">privacy page</Link>.

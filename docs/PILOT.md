@@ -68,7 +68,9 @@ Questions to ask each family at the end of week one and week four:
 4. Was anything confusing, slow or worrying?
 5. Would you miss it if it went away? Would you pay for it, and how much?
 
-## Before paid plans
+## Paid plans
 
-Stripe subscriptions come after the pilot (build brief, step 9). Their answers
-to question 5, and which features they used, tell us what the plans should be.
+Josiah Care Plus is set up in `docs/DEPLOY.md` (section 6). To thank pilot
+families, comp their Care Circle there, or give them a promotion code for a
+founding price. Their answers to question 5, and which features they used,
+tell us whether the plans are right.

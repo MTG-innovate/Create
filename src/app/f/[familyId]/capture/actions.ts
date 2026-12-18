@@ -17,6 +17,7 @@ import {
 import { CaptureError, claudeReady, extract, type Photo } from "@/lib/claude";
 import { todayIn } from "@/lib/dates";
 import { journeyConfig } from "@/lib/journeys";
+import { getPlan } from "@/lib/plan";
 import { getFamily } from "@/lib/session";
 import type { Visit } from "@/lib/visits";
 import { loadVisits } from "@/lib/visits-data";
@@ -43,6 +44,7 @@ export async function sortCapture(_: CaptureState, form: FormData): Promise<Capt
   const { family, children, me } = await getFamily(familyId);
   if (!canEdit(me, CAPTURE[mode].area)) return { error: "You can see this, but not add to it." };
   if (!claudeReady()) return { error: "Claude is not set up for Josiah Care yet, so type it in instead." };
+  if (!(await getPlan(family.id)).plus) return { error: "Sorting it for you is part of Josiah Care Plus, so type it in instead." };
 
   const text = String(form.get("text") ?? "").trim().slice(0, MAX_TEXT);
   const file = form.get("photo");
