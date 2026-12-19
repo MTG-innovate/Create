@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
+import { LineIcon } from "@/components/row-link";
 import { photoUrls } from "@/lib/photos";
 import { getFamily, getMyFamilies } from "@/lib/session";
 import { addChild } from "./settings/actions";
@@ -40,11 +41,19 @@ export default async function FamilyLayout({ children, params }: LayoutProps<"/f
               <p className={styles.name}>{family.name}</p>
             )}
           </div>
-          <form action="/auth/sign-out" method="post">
-            <button className="linkbtn" type="submit">
-              Sign out
-            </button>
-          </form>
+          {kids.length ? (
+            // The emergency card is one tap away on every screen.
+            <Link className={styles.emergency} href={`/f/${family.id}/card?child=${kids[0].id}`}>
+              <LineIcon name="shield" className={styles.emergencyIcon} />
+              Emergency
+            </Link>
+          ) : (
+            <form action="/auth/sign-out" method="post">
+              <button className="linkbtn" type="submit">
+                Sign out
+              </button>
+            </form>
+          )}
         </div>
       </header>
       <main className={`band ${styles.withTabs}`}>

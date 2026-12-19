@@ -115,13 +115,13 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
               <label htmlFor="encouragement">Daily encouragement</label>
               <select id="encouragement" name="encouragement" defaultValue={family.encouragement}>
                 <option value="scripture">Scripture</option>
-                <option value="gentle">Gentle words</option>
+                <option value="gentle">Words of encouragement</option>
               </select>
             </div>
           </ActionForm>
         ) : (
           <p className="muted">
-            Feeding amounts in {family.feed_unit === "ml" ? "milliliters" : "ounces"}. Daily encouragement: {family.encouragement === "scripture" ? "Scripture" : "gentle words"}.
+            Feeding amounts in {family.feed_unit === "ml" ? "milliliters" : "ounces"}. Daily encouragement: {family.encouragement === "scripture" ? "Scripture" : "words of encouragement"}.
           </p>
         )}
       </section>

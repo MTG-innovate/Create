@@ -1,10 +1,17 @@
-.hero { background: linear-gradient(135deg, var(--hero1), var(--hero2)); border: 0; }
-.features { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
-.features h3, .plans h3 { margin: 0; font-size: 1.05rem; }
-.features p, .plans p { margin: 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
+.brand img { border-radius: 10px; display: block; }
+.hero { align-items: center; text-align: center; padding: 24px 18px 22px; background: linear-gradient(180deg, var(--hero1), var(--surface)); }
+.hero h1 { font-size: 1.85rem; }
+.ring { width: 200px; height: auto; display: block; }
+.for { font-size: .82rem; font-weight: 700; color: var(--accent-text); letter-spacing: .02em; text-wrap: balance; }
+.features { list-style: none; margin: 0; padding: 0; }
+.features h3 { margin: 0; font-size: 1rem; }
+.meaning { padding: 12px 14px; border-radius: 12px; background: var(--honey-soft); border-left: 4px solid var(--honey); }
+.plans h3 { margin: 0; font-size: 1.05rem; }
+.plans p { margin: 0; }
 .plans { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
-.plus { border-color: var(--accent); }
-.price { font-family: var(--font-fredoka), system-ui, sans-serif; font-size: 1.8rem; font-weight: 600; }
+.plus { border-color: var(--accent); border-width: 2px; }
+.price { font-family: var(--display); font-size: 1.8rem; font-weight: 800; }
 @media (min-width: 560px) {
-  .features, .plans { grid-template-columns: 1fr 1fr; }
+  .plans { grid-template-columns: 1fr 1fr; }
 }

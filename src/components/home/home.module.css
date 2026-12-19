@@ -1,10 +1,21 @@
 /* From the prototype: .encourage, .moment, .check, the helpers' notes */
-.encourage { flex-direction: row; align-items: flex-start; gap: 12px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, var(--sky), var(--lav)); }
-.sun { flex: none; width: 36px; height: 36px; color: var(--accent-text); }
-.quote { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.15rem; line-height: 1.35; text-wrap: balance; }
+.encourage { gap: 8px; padding: 16px 18px; border-radius: 20px; background: linear-gradient(160deg, var(--honey-soft), var(--surface)); border: 1px solid var(--honey-line); }
+.encourageHead { display: flex; align-items: center; gap: 8px; font-size: .95rem; color: var(--honey-ink); }
+.sun { flex: none; width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; }
+.quote { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.35; text-wrap: pretty; }
 .ref { margin-top: 4px; font-size: .85rem; color: var(--muted); font-weight: 700; }
+.courage { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--honey-line); }
 
-.moment { padding: 18px; border-radius: 22px; background: var(--lav); gap: 6px; }
+/* "Josiah's circle is with you": the faces in the Care Circle and the latest thing someone did. */
+.circle { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+.faces { display: flex; flex: none; }
+.faces span { width: 34px; height: 34px; border-radius: 50%; margin-left: -8px; border: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; font: 800 .8rem var(--display); color: #fff; background: var(--accent); }
+.faces span:first-child { margin-left: 0; }
+.faces span:nth-child(2) { background: var(--blue); }
+.faces span:nth-child(3) { background: var(--honey); color: #2A1E10; }
+.faces span:nth-child(4) { background: var(--muted); }
+
+.moment { padding: 18px; border-radius: 20px; background: var(--accent-soft); gap: 6px; }
 .moment .big { font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
 
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-top: 1px solid var(--line); cursor: pointer; min-height: 48px; }

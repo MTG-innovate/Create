@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible, Fredoka } from "next/font/google";
+import { Atkinson_Hyperlegible, Figtree } from "next/font/google";
 import "./globals.css";
 
-const fredoka = Fredoka({ variable: "--font-fredoka", weight: ["500", "600"], subsets: ["latin"] });
+const figtree = Figtree({ variable: "--font-figtree", weight: ["500", "600", "700", "800"], subsets: ["latin"] });
 const atkinson = Atkinson_Hyperlegible({ variable: "--font-atkinson", weight: ["400", "700"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Josiah Care",
-  description: "No one should carry care alone. One warm place to share care with everyone who helps.",
+  description: "Everyone caring for your child, on the same page. One shared place for visits, medicines, feeds and notes.",
   appleWebApp: { title: "Josiah Care", statusBarStyle: "default" },
   icons: { apple: "/apple-touch-icon.png" },
 };
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF8F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#1D1612" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F8F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#111A1C" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${atkinson.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${atkinson.variable}`}>
       <body>{children}</body>
     </html>
   );
