@@ -4,6 +4,7 @@ import { addMenuGroups } from "@/components/diary/add-menu-groups";
 import { DayTiles, newMomentHref } from "@/components/diary/day-tiles";
 import diary from "@/components/diary/diary.module.css";
 import { NurseCard } from "@/components/diary/nurse-card";
+import { CircleWithYou } from "@/components/home/circle-with-you";
 import { Encouragement } from "@/components/home/encouragement";
 import { GettingStarted } from "@/components/home/getting-started";
 import { HelpersSaying } from "@/components/home/helpers-saying";
@@ -75,6 +76,9 @@ export default async function FamilyHome({ params, searchParams }: PageProps<"/f
   const helperNotes = seesVisits ? await latestVisitNotes(family.id, today) : [];
   const allNames = children.map((c) => c.name).join(" and ");
   const questions = canView(me, "questions") ? await openQuestions(family.id) : [];
+  const people = await circlePeople(family.id);
+  const latestByOthers = newestFirst(moments.filter((m) => m.date === today && m.created_by && m.created_by !== user.id))[0] ?? null;
+  const latestBy = latestByOthers ? (await namesFor([latestByOthers.created_by], user.id)).get(latestByOthers.created_by!) ?? null : null;
 
   return (
     <>
@@ -105,6 +109,8 @@ export default async function FamilyHome({ params, searchParams }: PageProps<"/f
       ))}
 
       {caregiver ? <Encouragement style={family.encouragement} today={today} name={allNames} /> : null}
+
+      <CircleWithYou name={allNames} people={people} latest={latestByOthers} by={latestBy} />
 
       {start ? <GettingStarted familyId={family.id} steps={start} /> : null}
 
@@ -252,6 +258,17 @@ function UpSince({ familyId, up }: { familyId: string; up: ReturnType<typeof upS
       <span className={journey.starkey} aria-hidden="true" /> Up {up.gain} since {up.since === "birth" ? "birth" : fmtDay(up.since, { month: "short", day: "numeric" })}
     </Link>
   );
+}
+
+/** Everyone in the Care Circle, oldest member first, by the name they gave. */
+async function circlePeople(familyId: string): Promise<string[]> {
+  const supabase = await createClient();
+  const { data: members } = await supabase.from("family_members").select("user_id").eq("family_id", familyId).order("created_at");
+  const ids = (members ?? []).map((m) => m.user_id as string);
+  if (!ids.length) return [];
+  const { data: profiles } = await supabase.from("profiles").select("id, display_name").in("id", ids);
+  const names = new Map((profiles ?? []).map((p) => [p.id as string, (p.display_name as string) || "Family"]));
+  return ids.map((id) => names.get(id) ?? "Family");
 }
 
 async function openQuestions(familyId: string) {

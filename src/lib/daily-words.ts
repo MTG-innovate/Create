@@ -37,7 +37,7 @@ const selfCare = (name: string) => [
 /** A number that changes once a day, at midnight in the family's time zone. */
 const dayNumber = (today: string) => daysBetween("2000-01-01", today);
 
-/** Today's encouragement: scripture or gentle words, as the family chose in Settings. */
+/** Today's encouragement: Scripture or words of encouragement, as the family chose in Settings. */
 export function encouragement(style: "scripture" | "gentle", today: string, name: string): { text: string; reference?: string } {
   const n = dayNumber(today);
   if (style === "scripture") {

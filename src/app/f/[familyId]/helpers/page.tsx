@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyButton } from "@/components/copy-button";
 import { LegalLinks } from "@/components/legal-links";
 import { LiveRefresh } from "@/components/live-refresh";
+import { Chevron, LineIcon, RowLink } from "@/components/row-link";
 import { canEdit, canView } from "@/lib/access";
 import { fmtDay, fmtTime, todayIn } from "@/lib/dates";
 import { loadMedicines, loadPractice, loadSupplies, loadTeam, type PracticeItem } from "@/lib/helpers-data";
@@ -32,7 +33,7 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
   for (const p of active) byProvider.set(p.provider || "Other instructions", [...(byProvider.get(p.provider || "Other instructions") ?? []), p]);
 
   const practiceRow = (p: PracticeItem) => (
-    <Link key={p.id} className="row" href={open("practice", p.id)} style={{ textDecoration: "none", color: "var(--ink)" }}>
+    <Link key={p.id} className="row" href={open("practice", p.id)}>
       <span className="main">
         <span style={{ display: "block" }}>{p.instruction}</span>
         <span className="sub">
@@ -51,16 +52,16 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
 
       <section className="card list">
         {children.map((c) => (
-          <Link key={c.id} className="row" href={`/f/${family.id}/card?child=${c.id}`} style={{ textDecoration: "none", color: "var(--ink)" }}>
-            <span className="main">
-              <span className="title" style={{ display: "block" }}>
-                {c.name}&rsquo;s emergency card
-              </span>
-              <span className="sub">Allergies, medicines, equipment, doctors and the plan, ready for a sitter or the ER</span>
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
+          <RowLink
+            key={c.id}
+            href={`/f/${family.id}/card?child=${c.id}`}
+            icon="shield"
+            title={`${c.name}\u2019s emergency card`}
+            sub="Allergies, medicines, equipment, doctors and the plan, ready for a sitter or the ER"
+          />
         ))}
+        <RowLink href={`/f/${family.id}/people`} icon="people" title={`${name}\u2019s Care Circle`} sub="Invite family and helpers, and choose what each person sees" />
+        <RowLink href={`/f/${family.id}/settings`} icon="gear" title="Settings" sub="Photo, birthday, plan, reminders and daily encouragement" />
       </section>
 
       {team ? (
@@ -150,7 +151,7 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
           {medicines.length ? (
             <div className="card list">
               {medicines.map((m) => (
-                <Link key={m.id} className="row" href={open("medicines", m.id)} style={{ textDecoration: "none", color: "var(--ink)" }}>
+                <Link key={m.id} className="row" href={open("medicines", m.id)}>
                   <span style={{ width: 4, alignSelf: "stretch", borderRadius: 4, background: "var(--med)", flex: "none" }} aria-hidden="true" />
                   <span className="main">
                     <span className="title" style={{ display: "block" }}>
@@ -192,7 +193,7 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
               {supplies.map((s) => {
                 const reorder = reorderStatus(s.last_ordered, s.reorder_days, today);
                 return (
-                  <Link key={s.id} className="row" href={open("supplies", s.id)} style={{ textDecoration: "none", color: "var(--ink)" }}>
+                  <Link key={s.id} className="row" href={open("supplies", s.id)}>
                     <span className="main">
                       <span className="title" style={{ display: "block" }}>
                         {s.name}
@@ -211,7 +212,7 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
                         )
                       ) : null}
                     </span>
-                    <span aria-hidden="true">›</span>
+                    <Chevron />
                   </Link>
                 );
               })}
@@ -229,13 +230,15 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
       <section>
         <h2>Helpful numbers</h2>
         <div className="card list">
-          <div className="row">
+          <div className="row" style={{ alignItems: "center" }}>
+            <LineIcon name="phone" />
             <div className="main">
               <div className="title">Emergency</div>
               <a href="tel:911">911</a>
             </div>
           </div>
-          <div className="row">
+          <div className="row" style={{ alignItems: "center" }}>
+            <LineIcon name="phone" />
             <div className="main">
               <div className="title">Children&rsquo;s Healthcare of Atlanta</div>
               <a href="tel:4047855437">404-785-KIDS (5437)</a>
@@ -246,33 +249,21 @@ export default async function HelpersPage({ params }: PageProps<"/f/[familyId]/h
       </section>
 
       <section className="card list">
-        <Link className="row" href={`/f/${family.id}/settings`} style={{ textDecoration: "none", color: "var(--ink)" }}>
-          <span className="main">
-            <span className="title" style={{ display: "block" }}>
-              Settings
+        <RowLink
+          href={`/f/${family.id}/feedback?from=${encodeURIComponent(`/f/${family.id}/helpers`)}`}
+          icon="chat"
+          title="Send us feedback"
+          sub="Tell the Josiah Care team what helps and what gets in the way"
+        />
+        <form action="/auth/sign-out" method="post" style={{ display: "contents" }}>
+          <button className="row" type="submit" style={{ width: "100%", border: 0, borderTop: "1px solid var(--line)", background: "none", textAlign: "left", cursor: "pointer", alignItems: "center", minHeight: 56 }}>
+            <LineIcon name="door" />
+            <span className="main">
+              <span className="title">Sign out</span>
             </span>
-            <span className="sub">Photo, name, birthday, feeding units and daily encouragement</span>
-          </span>
-          <span aria-hidden="true">›</span>
-        </Link>
-        <Link className="row" href={`/f/${family.id}/people`} style={{ textDecoration: "none", color: "var(--ink)" }}>
-          <span className="main">
-            <span className="title" style={{ display: "block" }}>
-              Who can see {name}&rsquo;s tracker
-            </span>
-            <span className="sub">Invite family and helpers, and choose what each person sees</span>
-          </span>
-          <span aria-hidden="true">›</span>
-        </Link>
-        <Link className="row" href={`/f/${family.id}/feedback?from=${encodeURIComponent(`/f/${family.id}/helpers`)}`} style={{ textDecoration: "none", color: "var(--ink)" }}>
-          <span className="main">
-            <span className="title" style={{ display: "block" }}>
-              Send us feedback
-            </span>
-            <span className="sub">Tell the Josiah Care team what helps and what gets in the way</span>
-          </span>
-          <span aria-hidden="true">›</span>
-        </Link>
+            <Chevron />
+          </button>
+        </form>
       </section>
 
       <p className="muted small" style={{ textAlign: "center" }}>
