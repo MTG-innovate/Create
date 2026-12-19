@@ -39,6 +39,9 @@ export async function startPlus(_prev: FormState, form: FormData): Promise<FormS
       metadata: { family_id: family.id },
       subscription_data: { metadata: { family_id: family.id }, trial_end: trialEnd(plan.starts_at) },
       allow_promotion_codes: true,
+      // Josiah Care sells as itself, not through Stripe's Managed Payments,
+      // which is on by default for new Stripe accounts and refuses this product.
+      managed_payments: { enabled: false },
       success_url: `${site}/f/${family.id}/settings?plus=thanks#plan`,
       cancel_url: `${site}/f/${family.id}/settings#plan`,
     });
