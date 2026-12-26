@@ -54,7 +54,7 @@ export function PlanCard({ familyId, plan, owner, thanks }: { familyId: string; 
               <input type="hidden" name="familyId" value={familyId} />
               <input type="hidden" name="interval" value="month" />
             </ActionForm>
-            <ActionForm action={startPlus} submit={`${PLUS.yearly} a year (save 36%)`} pendingLabel="Opening…" plain>
+            <ActionForm action={startPlus} submit={`${PLUS.yearly} a year (save 30%)`} pendingLabel="Opening…" plain>
               <input type="hidden" name="familyId" value={familyId} />
               <input type="hidden" name="interval" value="year" />
             </ActionForm>

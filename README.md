@@ -164,7 +164,7 @@ $$);
 ```
 
 Josiah Care Plus (`src/lib/billing.ts`, `src/lib/stripe.ts`,
-`src/app/api/stripe/webhook/route.ts`) is $12.99 a month or $99 a year. Free
+`src/app/api/stripe/webhook/route.ts`) is $6.99 a month or $59 a year. Free
 keeps visits, the diary, medicines, the Medicines today checklist, the
 emergency card, and the owner plus one more person; safety is never behind a
 payment. Plus adds the whole Care Circle, AI capture, reminders, visit sheets
