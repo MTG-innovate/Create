@@ -96,7 +96,7 @@ into an existing Care Circle never need a code.
 ## 6. Josiah Care Plus (Stripe)
 
 Free is the owner and one more person, with visits, the diary, medicines, the
-Medicines today checklist and the emergency card. Plus ($12.99 a month or $99 a
+Medicines today checklist and the emergency card. Plus ($6.99 a month or $59 a
 year) adds the whole Care Circle, AI capture, reminders, visit sheets and the
 journey. Nothing changes for anyone until you set the day Plus begins, and
 moving to Free never deletes anything.
@@ -104,7 +104,7 @@ moving to Free never deletes anything.
 **In Stripe** (start in the sandbox, then repeat in the live account):
 
 1. Product catalog: a product named exactly **Josiah Care Plus**, with two
-   recurring USD prices, $12.99 monthly and $99 yearly. The app finds them by
+   recurring USD prices, $6.99 monthly and $59 yearly. The app finds them by
    that name, so no price IDs need copying.
 2. Webhooks: a destination for `customer.subscription.created`,
    `customer.subscription.updated` and `customer.subscription.deleted`, sent to

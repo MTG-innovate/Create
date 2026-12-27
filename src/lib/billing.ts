@@ -4,8 +4,8 @@
 
 export const PLUS = {
   name: "Josiah Care Plus",
-  monthly: "$12.99",
-  yearly: "$99",
+  monthly: "$6.99",
+  yearly: "$59",
   /** What Plus adds to Free, in the words families see. */
   includes: [
     "Your whole Care Circle, each person seeing only what you choose",

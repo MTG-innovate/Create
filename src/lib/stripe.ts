@@ -55,33 +55,37 @@ let portal: string | null = null;
 export async function portalConfiguration(privacyUrl: string, termsUrl: string): Promise<string> {
   if (portal) return portal;
   const s = stripe();
-  const existing = await s.billingPortal.configurations.list({ active: true, limit: 100 });
-  const ours = existing.data.find((c) => c.metadata?.app === "josiah-care");
-  if (ours) return (portal = ours.id);
   const { month, year } = await plusPrices();
   const product = (await s.prices.retrieve(month)).product;
-  const created = await s.billingPortal.configurations.create({
-    metadata: { app: "josiah-care" },
+  // The prices it offers are written on it, so a change of price in Stripe
+  // updates the page instead of leaving families on the old ones.
+  const metadata = { app: "josiah-care", prices: `${month},${year}` };
+  const settings = {
+    metadata,
     business_profile: { headline: "Manage your Josiah Care Plus plan", privacy_policy_url: privacyUrl, terms_of_service_url: termsUrl },
     features: {
       payment_method_update: { enabled: true },
       invoice_history: { enabled: true },
-      customer_update: { enabled: true, allowed_updates: ["email", "address"] },
+      customer_update: { enabled: true, allowed_updates: ["email" as const, "address" as const] },
       subscription_cancel: {
         enabled: true,
-        mode: "at_period_end",
+        mode: "at_period_end" as const,
         cancellation_reason: {
           enabled: true,
-          options: ["too_expensive", "missing_features", "switched_service", "unused", "other"],
+          options: ["too_expensive" as const, "missing_features" as const, "switched_service" as const, "unused" as const, "other" as const],
         },
       },
       subscription_update: {
         enabled: true,
-        default_allowed_updates: ["price"],
-        proration_behavior: "create_prorations",
+        default_allowed_updates: ["price" as const],
+        proration_behavior: "create_prorations" as const,
         products: [{ product: typeof product === "string" ? product : product.id, prices: [month, year] }],
       },
     },
-  });
-  return (portal = created.id);
+  };
+  const existing = await s.billingPortal.configurations.list({ active: true, limit: 100 });
+  const ours = existing.data.find((c) => c.metadata?.app === "josiah-care");
+  if (ours && ours.metadata?.prices === metadata.prices) return (portal = ours.id);
+  if (ours) return (portal = (await s.billingPortal.configurations.update(ours.id, settings)).id);
+  return (portal = (await s.billingPortal.configurations.create(settings)).id);
 }

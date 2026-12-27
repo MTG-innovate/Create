@@ -31,9 +31,9 @@ const plan = (over: Partial<Plan> = {}): Plan => ({
 });
 
 describe("the price", () => {
-  it("is $12.99 a month or $99 a year, and safety stays free", () => {
-    expect(PLUS.monthly).toBe("$12.99");
-    expect(PLUS.yearly).toBe("$99");
+  it("is $6.99 a month or $59 a year, and safety stays free", () => {
+    expect(PLUS.monthly).toBe("$6.99");
+    expect(PLUS.yearly).toBe("$59");
     expect(PLUS.free).toMatch(/emergency card/);
     expect(PLUS.free).toMatch(/Medicines today/);
   });
@@ -102,13 +102,13 @@ describe("planSummary", () => {
     expect(planSummary(plan())).toBe("Josiah Care Free: you and one more person.");
     expect(planSummary(plan({ comped: true, plus: true }))).toMatch(/with our thanks/);
     expect(planSummary(plan({ plus: true, status: "active", interval: "year", renews_on: "2027-12-01T12:00:00Z" }))).toBe(
-      "Josiah Care Plus, $99 a year. Renews December 1, 2027.",
+      "Josiah Care Plus, $59 a year. Renews December 1, 2027.",
     );
     expect(planSummary(plan({ plus: true, status: "active", cancels: true, renews_on: "2027-02-01T12:00:00Z" }))).toBe(
       "Josiah Care Plus until February 1, 2027. It will not renew.",
     );
     expect(planSummary(plan({ plus: true, status: "trialing", interval: "month", renews_on: "2027-01-01T05:00:00Z" }))).toBe(
-      "Josiah Care Plus, $12.99 a month. Free until January 1, 2027, then the first payment.",
+      "Josiah Care Plus, $6.99 a month. Free until January 1, 2027, then the first payment.",
     );
     expect(planSummary(plan({ plus: true, status: "past_due" }))).toMatch(/update the card/);
   });
