@@ -130,3 +130,11 @@ describe("hasRoom and hasSubscription", () => {
     expect(hasSubscription({ status: null })).toBe(false);
   });
 });
+
+describe("the launch offer", () => {
+  it("is free through the day before Plus begins", () => {
+    const begins = new Date(`${PLUS.begins} 00:00 UTC`);
+    const last = new Date(`${PLUS.freeThrough} 00:00 UTC`);
+    expect(begins.getTime() - last.getTime()).toBe(24 * 60 * 60 * 1000);
+  });
+});
