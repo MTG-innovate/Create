@@ -25,7 +25,7 @@ export default function TermsPage() {
             </li>
             <li>
               Josiah Care Plus costs {PLUS.monthly} a month or {PLUS.yearly} a year, plus any sales tax. Everything is free through
-              December 31, 2026, and Plus begins January 1, 2027.
+              {PLUS.freeThrough}, and Plus begins {PLUS.begins}.
             </li>
             <li>
               <b>Plus renews automatically</b> each month or year, on the card you gave, until you cancel. We show the price and the

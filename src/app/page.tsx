@@ -142,7 +142,7 @@ export default async function Start() {
             </div>
           </div>
           <p className="small" style={{ marginTop: 12 }}>
-            <b>Everything is free through December 31.</b> Josiah Care Plus begins January 1, 2027. Cancel any time.
+            <b>Everything is free through {PLUS.freeThrough}.</b> {PLUS.name} begins {PLUS.begins}. Cancel any time.
           </p>
         </section>
 

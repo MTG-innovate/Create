@@ -16,6 +16,12 @@ export const PLUS = {
   ],
   /** What stays free forever. Safety is never behind a payment. */
   free: "Visits, feeds, diapers, sleep, the diary, medicines and the Medicines today checklist, the emergency card, and you plus one more person.",
+  /**
+   * The launch offer, as the public pages word it. Keep these in step with
+   * private.billing.plus_starts_at (midnight New York on `begins`).
+   */
+  freeThrough: "January 31, 2027",
+  begins: "February 1, 2027",
 } as const;
 
 /** The Care Circle's plan, as public.family_plan returns it. */
