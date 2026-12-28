@@ -22,7 +22,7 @@ values (private.code_hash('RIVER-4821'), 'Family 1, referred by the NICU parent 
 Only a hash of the code is stored, so write the code down before you send it.
 Send it with the app's address, for example:
 
-> Thank you for trying Josiah Care. Open https://app.josiacare.com on your
+> Thank you for trying Josiah Care. Open https://josiahcare.com on your
 > phone, sign in with your email, and enter the pilot code RIVER-4821.
 
 To see which codes were used: `select label, uses_left from private.pilot_codes;`
