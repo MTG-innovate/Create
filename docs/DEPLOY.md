@@ -120,7 +120,7 @@ moving to Free never deletes anything.
 
 | Name | Value |
 | --- | --- |
-| `STRIPE_SECRET_KEY` | Stripe → API keys → Secret key (`sk_test_…`, later `sk_live_…`) |
+| `STRIPE_SECRET_KEY` | Stripe → API keys → Create secret key → "Building your own integration" → "Full access—except sensitive operations". Copy it with the copy icon. It starts with `sk_` or `rk_` (`_test_` in the sandbox, `_live_` for real payments), never `pk_`. |
 | `STRIPE_WEBHOOK_SECRET` | the webhook's signing secret (`whsec_…`) |
 | `BILLING_SECRET` | a long random string of your own, at least 32 characters |
 
