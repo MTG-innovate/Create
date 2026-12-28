@@ -31,12 +31,12 @@ Supabase's built-in email is for testing: it sends only a few emails an hour,
 and only to your own team. Families need a real email service.
 
 1. Sign up with an email service such as Resend or Postmark, and verify a
-   sending address on your own domain (for example `hello@josiacare.com`).
+   sending address on your own domain (for example `hello@josiahcare.com`).
 2. In Supabase **Authentication → Emails → SMTP Settings**, turn on custom
    SMTP and enter the service's details.
 3. In **Authentication → URL Configuration**, set the Site URL to your app's
-   address (for example `https://app.josiacare.com`) and add
-   `https://app.josiacare.com/**` to Redirect URLs.
+   address (for example `https://josiahcare.com`) and add
+   `https://josiahcare.com/**` to Redirect URLs.
 4. In **Authentication → Emails → Templates** (easiest on a computer), set both
    **Confirm signup** and **Magic Link** to the message in
    `supabase/templates/sign-in.html`, with the subjects "Welcome to Josiah
@@ -54,7 +54,7 @@ and only to your own team. Families need a real email service.
    | --- | --- |
    | `NEXT_PUBLIC_SUPABASE_URL` | the project URL from step 1 |
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | the publishable key from step 1 |
-   | `NEXT_PUBLIC_SITE_URL` | your app's address, such as `https://app.josiacare.com` |
+   | `NEXT_PUBLIC_SITE_URL` | your app's address, such as `https://josiahcare.com` |
    | `CONTACT_EMAIL` | where families reach you, shown on the privacy and terms pages |
    | `ANTHROPIC_API_KEY` | from console.anthropic.com, for AI capture (optional) |
    | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | from `pnpm exec web-push generate-vapid-keys` |
@@ -77,7 +77,7 @@ values (sha256(convert_to('<REMINDER_SECRET>', 'UTF8')));
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 select cron.schedule('josia-reminders', '*/5 * * * *', $$
-  select net.http_get('https://app.josiacare.com/api/reminders',
+  select net.http_get('https://josiahcare.com/api/reminders',
     headers := jsonb_build_object('Authorization', 'Bearer <REMINDER_SECRET>'))
 $$);
 ```

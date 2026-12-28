@@ -1,6 +1,6 @@
 # Josiah Care
 
-Everyone caring for your child, on the same page. Josiah Care is one warm, shared place where a
+Everyone caring for your child, on the same page. Live at https://josiahcare.com. Josiah Care is one warm, shared place where a
 Care Circle of family and helpers looks after someone together. Its first care
 journey, **Little Steps**, is for families caring for a
 baby or toddler who came home from the NICU. See `docs/BUILD_BRIEF.pdf` for the
